@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.DialogueController">
+   <children>
+      <ImageView fx:id="portraitImageView" fitHeight="200.0" fitWidth="150.0" layoutX="40.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
+      <VBox layoutX="220.0" layoutY="40.0" spacing="10.0" AnchorPane.rightAnchor="40.0" AnchorPane.leftAnchor="220.0">
+         <children>
+            <Label fx:id="nameLabel" text="Character Name">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextArea fx:id="dialogueTextArea" editable="false" prefHeight="200.0" wrapText="true" />
+            <Button mnemonicParsing="false" onAction="#onNextClick" text="Next" prefWidth="100.0" alignment="CENTER"/>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
