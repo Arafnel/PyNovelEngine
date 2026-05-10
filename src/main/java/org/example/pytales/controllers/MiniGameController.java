@@ -22,25 +22,36 @@ public class MiniGameController {
     private Rectangle player;
     private List<Circle> projectiles = new ArrayList<>();
     private AnimationTimer gameLoop;
-    private boolean moveLeft, moveRight;
+    private boolean moveLeft, moveRight, moveUp, moveDown;
     private Random random = new Random();
     private long lastProjectileTime = 0;
 
     @FXML
     public void initialize() {
+        GameState.getInstance().setCurrentStage(2);
         player = new Rectangle(50, 20, Color.BLUE);
         player.setLayoutX(275);
         player.setLayoutY(350);
         gamePane.getChildren().add(player);
 
         gamePane.setFocusTraversable(true);
-        gamePane.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.LEFT) moveLeft = true;
-            if (e.getCode() == KeyCode.RIGHT) moveRight = true;
-        });
-        gamePane.setOnKeyReleased(e -> {
-            if (e.getCode() == KeyCode.LEFT) moveLeft = false;
-            if (e.getCode() == KeyCode.RIGHT) moveRight = false;
+        
+        // Use Scene for key events to avoid focus issues
+        gamePane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setOnKeyPressed(e -> {
+                    if (e.getCode() == KeyCode.LEFT || e.getCode() == KeyCode.A) moveLeft = true;
+                    if (e.getCode() == KeyCode.RIGHT || e.getCode() == KeyCode.D) moveRight = true;
+                    if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.W) moveUp = true;
+                    if (e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.S) moveDown = true;
+                });
+                newScene.setOnKeyReleased(e -> {
+                    if (e.getCode() == KeyCode.LEFT || e.getCode() == KeyCode.A) moveLeft = false;
+                    if (e.getCode() == KeyCode.RIGHT || e.getCode() == KeyCode.D) moveRight = false;
+                    if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.W) moveUp = false;
+                    if (e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.S) moveDown = false;
+                });
+            }
         });
 
         gameLoop = new AnimationTimer() {
@@ -53,6 +64,15 @@ public class MiniGameController {
     }
 
     private void update(long now) {
+        // Difficulty adjustments
+        long spawnInterval = 1_000_000_000 / 2; // Default: 2 per second
+        double speed = 4;
+        
+        if ("Hard".equals(GameState.getInstance().getDifficulty())) {
+            spawnInterval = 1_000_000_000 / 4; // 4 per second
+            speed = 6;
+        }
+
         // Player movement
         if (moveLeft && player.getLayoutX() > 0) {
             player.setLayoutX(player.getLayoutX() - 5);
@@ -60,9 +80,15 @@ public class MiniGameController {
         if (moveRight && player.getLayoutX() < gamePane.getWidth() - player.getWidth()) {
             player.setLayoutX(player.getLayoutX() + 5);
         }
+        if (moveUp && player.getLayoutY() > 0) {
+            player.setLayoutY(player.getLayoutY() - 5);
+        }
+        if (moveDown && player.getLayoutY() < gamePane.getHeight() - player.getHeight()) {
+            player.setLayoutY(player.getLayoutY() + 5);
+        }
 
         // Projectile spawning
-        if (now - lastProjectileTime > 1_000_000_000 / 2) { // 2 per second
+        if (now - lastProjectileTime > spawnInterval) {
             spawnProjectile();
             lastProjectileTime = now;
         }
@@ -70,13 +96,13 @@ public class MiniGameController {
         // Projectile movement and collision
         List<Circle> toRemove = new ArrayList<>();
         for (Circle p : projectiles) {
-            p.setLayoutY(p.getLayoutY() + 4);
+            applyMovementPattern(p, speed);
 
             if (p.getBoundsInParent().intersects(player.getBoundsInParent())) {
                 gameOver(false);
             }
 
-            if (p.getLayoutY() > gamePane.getHeight()) {
+            if (p.getLayoutY() > gamePane.getHeight() || p.getLayoutX() < 0 || p.getLayoutX() > gamePane.getWidth()) {
                 toRemove.add(p);
             }
         }
@@ -85,24 +111,68 @@ public class MiniGameController {
         gamePane.getChildren().removeAll(toRemove);
         
         // Simple win condition: survive for some time or score
-        if (GameState.getInstance().getScore() > 100) {
+        if (GameState.getInstance().getScore() % 50 > 40) { // Check if we should end
+             // logic for ending a stage could be based on score threshold per character
+        }
+        
+        // Win after spawning 20 projectiles
+        if (projectilesSpawned >= 20) {
             gameOver(true);
+        }
+    }
+
+    private int projectilesSpawned = 0;
+
+    private void applyMovementPattern(Circle p, double speed) {
+        String character = GameState.getInstance().getCurrentCharacter();
+        switch (character) {
+            case "Pandas":
+                // Table-like movement (strict columns?)
+                p.setLayoutY(p.getLayoutY() + speed);
+                break;
+            case "Matplotlib":
+                // Sine wave movement
+                p.setLayoutY(p.getLayoutY() + speed);
+                p.setLayoutX(p.getLayoutX() + Math.sin(p.getLayoutY() / 20) * 3);
+                break;
+            case "Scikit-learn":
+                // Tracking (simplified)
+                p.setLayoutY(p.getLayoutY() + speed);
+                if (p.getLayoutX() < player.getLayoutX() + player.getWidth()/2) {
+                    p.setLayoutX(p.getLayoutX() + 1);
+                } else {
+                    p.setLayoutX(p.getLayoutX() - 1);
+                }
+                break;
+            default: // NumPy
+                p.setLayoutY(p.getLayoutY() + speed);
+                break;
         }
     }
 
     private void spawnProjectile() {
         Circle p = new Circle(5, Color.RED);
-        p.setLayoutX(random.nextInt((int) gamePane.getWidth()));
+        p.setLayoutX(random.nextInt((int) Math.max(1, gamePane.getWidth())));
         p.setLayoutY(0);
         projectiles.add(p);
         gamePane.getChildren().add(p);
         GameState.getInstance().addScore(1);
+        projectilesSpawned++;
     }
 
     private void gameOver(boolean win) {
         gameLoop.stop();
         GameState.getInstance().setLastMinigameWon(win);
-        // In a real game, you'd show a result screen. For now, back to main menu.
-        SceneManager.switchScene("main_menu.fxml");
+        if (win) {
+            GameState.getInstance().nextCharacter();
+            if ("Finished".equals(GameState.getInstance().getCurrentCharacter())) {
+                SceneManager.switchScene("result_scene.fxml");
+            } else {
+                SceneManager.switchScene("dialogue_scene.fxml");
+            }
+        } else {
+            // Retry current character dialogue
+            SceneManager.switchScene("dialogue_scene.fxml");
+        }
     }
 }

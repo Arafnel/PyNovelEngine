@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import org.example.pytales.GameState;
 import org.example.pytales.SceneManager;
 import org.example.pytales.models.Question;
+import org.example.pytales.services.ContentService;
 
 import java.util.Arrays;
 
@@ -23,12 +24,9 @@ public class QuestionController {
 
     @FXML
     public void initialize() {
-        // Simple example question
-        currentQuestion = new Question(
-                "Which Python library is famous for N-dimensional arrays?",
-                Arrays.asList("Pandas", "NumPy", "Matplotlib", "Scikit-learn"),
-                1
-        );
+        GameState.getInstance().setCurrentStage(1);
+        String currentCharacter = GameState.getInstance().getCurrentCharacter();
+        currentQuestion = ContentService.getInstance().getQuestion(currentCharacter);
         displayQuestion();
     }
 
@@ -50,9 +48,13 @@ public class QuestionController {
         if (currentQuestion.isCorrect(index)) {
             feedbackLabel.setText("Correct!");
             GameState.getInstance().addScore(10);
+            GameState.getInstance().addCorrectAnswer();
+            GameState.getInstance().setDifficulty("Normal");
         } else {
             feedbackLabel.setText("Incorrect. The correct answer was: " + 
                     currentQuestion.getOptions().get(currentQuestion.getCorrectOptionIndex()));
+            GameState.getInstance().addIncorrectAnswer();
+            GameState.getInstance().setDifficulty("Hard");
         }
         
         // Disable buttons after answer

@@ -5,8 +5,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.example.pytales.GameState;
 import org.example.pytales.SceneManager;
 import org.example.pytales.models.DialogueLine;
+import org.example.pytales.services.ContentService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,14 +27,14 @@ public class DialogueController {
 
     @FXML
     public void initialize() {
+        GameState.getInstance().setCurrentStage(0);
         loadDialogue();
         showDialogue();
     }
 
     private void loadDialogue() {
-        dialogueList = new ArrayList<>();
-        dialogueList.add(new DialogueLine("NumPy", "Welcome to PyVerse.", "/images/numpy_portrait.png"));
-        dialogueList.add(new DialogueLine("NumPy", "Arrays are more efficient than standard lists.", "/images/numpy_portrait.png"));
+        String currentCharacter = GameState.getInstance().getCurrentCharacter();
+        dialogueList = ContentService.getInstance().getDialogue(currentCharacter);
     }
 
     private void showDialogue() {
