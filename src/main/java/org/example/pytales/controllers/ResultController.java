@@ -20,6 +20,12 @@ public class ResultController {
         scoreLabel.setText(String.valueOf(state.getScore()));
         correctAnswersLabel.setText(state.getCorrectAnswers() + " / " + state.getTotalQuestions());
         statusLabel.setText("Completed");
+
+        // Save to cache (properties file)
+        org.example.pytales.services.SaveService.saveGame();
+        
+        // Save to Database
+        org.example.pytales.services.DatabaseService.saveResult("Game Session", state.getScore());
     }
 
     @FXML

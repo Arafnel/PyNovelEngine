@@ -22,4 +22,17 @@ public class DatabaseService {
             System.err.println("Database connection failed: " + e.getMessage());
         }
     }
+
+    public static void saveResult(String character, int score) {
+        String sql = "INSERT INTO game_results (character_name, score) VALUES (?, ?)";
+        try (Connection conn = getConnection();
+             java.sql.PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, character);
+            pstmt.setInt(2, score);
+            pstmt.executeUpdate();
+            System.out.println("Result saved to database.");
+        } catch (SQLException e) {
+            System.err.println("Could not save result to DB: " + e.getMessage());
+        }
+    }
 }

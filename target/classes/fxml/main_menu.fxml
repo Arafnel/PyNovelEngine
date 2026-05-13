@@ -14,12 +14,12 @@
             <Image url="@../images/backgrounds/mainmenu.png" />
          </image>
       </ImageView>
-      <Button layoutX="329.0" layoutY="480.0" onAction="#onStartClick" prefHeight="81.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" text="Start" textFill="WHITE">
+      <Button layoutX="329.0" layoutY="480.0" onAction="#onStartClick" prefHeight="81.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" textFill="WHITE">
          <font>
             <Font size="36.0" />
          </font>
       </Button>
-      <Button layoutX="724.0" layoutY="479.0" onAction="#onExitClick" prefHeight="82.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" text="Exit" textFill="WHITE">
+      <Button layoutX="724.0" layoutY="479.0" onAction="#onExitClick" prefHeight="82.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" textFill="WHITE">
          <font>
             <Font size="36.0" />
          </font>

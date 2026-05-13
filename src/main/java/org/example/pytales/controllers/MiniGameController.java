@@ -37,23 +37,34 @@ public class MiniGameController {
         GameState.getInstance().setCurrentStage(2);
         
         String currentCharacter = GameState.getInstance().getCurrentCharacter();
-        List<DialogueLine> dialogue = org.example.pytales.services.ContentService.getInstance().getDialogue(currentCharacter);
-        if (!dialogue.isEmpty()) {
-            String path = dialogue.get(dialogue.size() - 1).getPortraitPath();
+        String bgFileName = currentCharacter.toLowerCase().replace("-", "_") + "_stage.png";
+        
+        // Special case for Scikit-learn -> sklearn_stage.png
+        if ("scikit_learn".equals(bgFileName.replace("_stage.png", ""))) {
+            bgFileName = "sklearn_stage.png";
+        }
+        
+        String path = "/images/backgrounds/" + bgFileName;
+        try {
             backgroundImageView.setImage(new Image(getClass().getResourceAsStream(path)));
+        } catch (Exception e) {
+            System.err.println("Could not load background: " + path);
         }
 
         Image playerImage = new Image(getClass().getResourceAsStream("/images/minigame/main_character.png"));
         player = new ImageView(playerImage);
-        player.setFitWidth(50);
-        player.setFitHeight(50);
+        player.setFitWidth(500);
+        player.setFitHeight(500);
         player.setPreserveRatio(true);
-        player.setLayoutX(615);
-        player.setLayoutY(600);
+        player.setLayoutX(390);
+        player.setLayoutY(300);
         gamePane.getChildren().add(player);
 
         gamePane.setFocusTraversable(true);
         
+        // Auto-save progress at the start of minigame
+        org.example.pytales.services.SaveService.saveGame();
+
         // Use Scene for key events to avoid focus issues
         gamePane.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
@@ -83,11 +94,11 @@ public class MiniGameController {
 
     private void update(long now) {
         // Difficulty adjustments
-        long spawnInterval = 1_000_000_000 / 2; // Default: 2 per second
+        long spawnInterval = (long) (1_000_000_000 / (2 * 1.75)); // Default: 2 * 1.75 per second
         double speed = 4;
         
         if ("Hard".equals(GameState.getInstance().getDifficulty())) {
-            spawnInterval = 1_000_000_000 / 4; // 4 per second
+            spawnInterval = (long) (1_000_000_000 / (4 * 1.75)); // 4 * 1.75 per second
             speed = 6;
         }
 
@@ -113,10 +124,29 @@ public class MiniGameController {
 
         // Projectile movement and collision
         List<ImageView> toRemove = new ArrayList<>();
+        
+        // Custom hitbox for player (visual size 500x500, hitbox size 50x50)
+        // Center the 50x50 hitbox inside the 500x500 image: offset = (500 - 50) / 2 = 225
+        Rectangle playerHitbox = new Rectangle(
+            player.getLayoutX() + 225,
+            player.getLayoutY() + 225,
+            50,
+            50
+        );
+
         for (ImageView p : projectiles) {
             applyMovementPattern(p, speed);
 
-            if (p.getBoundsInParent().intersects(player.getBoundsInParent())) {
+            // Custom hitbox for projectile (visual size 80x80, hitbox size 10x10)
+            // Center the 10x10 hitbox inside the 80x80 image: offset = (80 - 10) / 2 = 35
+            Rectangle projectileHitbox = new Rectangle(
+                p.getLayoutX() + 35,
+                p.getLayoutY() + 35,
+                10,
+                10
+            );
+
+            if (projectileHitbox.getBoundsInParent().intersects(playerHitbox.getBoundsInParent())) {
                 gameOver(false);
             }
 
@@ -133,8 +163,13 @@ public class MiniGameController {
              // logic for ending a stage could be based on score threshold per character
         }
         
-        // Win after spawning 20 projectiles
-        if (projectilesSpawned >= 20) {
+        // Win after surviving some time (based on character difficulty)
+        int winThreshold = (int) (30 * 1.75); // Default (approx 52)
+        if ("Hard".equals(GameState.getInstance().getDifficulty())) {
+            winThreshold = (int) (50 * 1.75); // (approx 87)
+        }
+
+        if (projectilesSpawned >= winThreshold) {
             gameOver(true);
         }
     }
@@ -171,10 +206,10 @@ public class MiniGameController {
     private void spawnProjectile() {
         Image bulletImage = new Image(getClass().getResourceAsStream("/images/minigame/bullet.png"));
         ImageView p = new ImageView(bulletImage);
-        p.setFitWidth(20);
-        p.setFitHeight(20);
+        p.setFitWidth(80);
+        p.setFitHeight(80);
         p.setPreserveRatio(true);
-        p.setLayoutX(random.nextInt((int) Math.max(1, 1280 - 20)));
+        p.setLayoutX(random.nextInt((int) Math.max(1, 1280 - 80)));
         p.setLayoutY(0);
         projectiles.add(p);
         gamePane.getChildren().add(p);
