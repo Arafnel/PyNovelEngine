@@ -28,8 +28,8 @@ public class ContentService {
     private void loadContent() {
         // NumPy
         dialogues.put("NumPy", Arrays.asList(
-            new DialogueLine("NumPy", "Hello! I am NumPy, the foundation for scientific computing in Python.", "/images/backgrounds/numpy_neutral2.png.png"),
-            new DialogueLine("NumPy", "I provide powerful N-dimensional array objects and useful linear algebra functions.", "/images/backgrounds/numpy_neutral2.png.png"),
+            new DialogueLine("NumPy", "Hello... I am NumPy, the foundation for scientific computing in Python", "/images/backgrounds/numpy_neutral2.png.png"),
+            new DialogueLine("NumPy", "I provide powerful N-dimensional array objects and useful linear algebra functions", "/images/backgrounds/numpy_neutral2.png.png"),
             new DialogueLine("NumPy", "Ready for a small test of your knowledge?", "/images/backgrounds/numpy_happy2.png.png")
         ));
         questions.put("NumPy", new Question(
@@ -40,8 +40,8 @@ public class ContentService {
 
         // Pandas
         dialogues.put("Pandas", Arrays.asList(
-            new DialogueLine("Pandas", "Hi there! I'm Pandas, your go-to tool for data manipulation and analysis.", "/images/backgrounds/pandas_neutral2.png.png"),
-            new DialogueLine("Pandas", "My DataFrames make handling tabular data a breeze.", "/images/backgrounds/pandas_neutral2.png.png"),
+            new DialogueLine("Pandas", "Hi there! =) I'm Pandas, your go-to tool for data manipulation and analysis", "/images/backgrounds/pandas_neutral2.png.png"),
+            new DialogueLine("Pandas", "My DataFrames make handling tabular data a breeze", "/images/backgrounds/pandas_neutral2.png.png"),
             new DialogueLine("Pandas", "Let's see if you know how to handle me!", "/images/backgrounds/pandas_happy2.png.png")
         ));
         questions.put("Pandas", new Question(
@@ -52,8 +52,8 @@ public class ContentService {
 
         // Matplotlib
         dialogues.put("Matplotlib", Arrays.asList(
-            new DialogueLine("Matplotlib", "Greetings! I am Matplotlib, the master of visualization.", "/images/backgrounds/matplotlib_neutral2.png.png"),
-            new DialogueLine("Matplotlib", "I can turn your data into beautiful plots and charts.", "/images/backgrounds/matplotlib_neutral2.png.png"),
+            new DialogueLine("Matplotlib", "Greetings! c:  I am Matplotlib, the master of visualization", "/images/backgrounds/matplotlib_neutral2.png.png"),
+            new DialogueLine("Matplotlib", "I can turn your data into beautiful plots and charts", "/images/backgrounds/matplotlib_neutral2.png.png"),
             new DialogueLine("Matplotlib", "Do you know how to draw with code?", "/images/backgrounds/matplotlib_happy2.png.png")
         ));
         questions.put("Matplotlib", new Question(
