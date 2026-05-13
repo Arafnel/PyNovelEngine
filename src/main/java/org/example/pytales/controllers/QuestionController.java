@@ -4,15 +4,21 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import org.example.pytales.GameState;
 import org.example.pytales.SceneManager;
+import org.example.pytales.models.DialogueLine;
 import org.example.pytales.models.Question;
 import org.example.pytales.services.ContentService;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class QuestionController {
 
+    @FXML
+    private ImageView backgroundImageView;
     @FXML
     private Label questionLabel;
     @FXML
@@ -27,6 +33,14 @@ public class QuestionController {
         GameState.getInstance().setCurrentStage(1);
         String currentCharacter = GameState.getInstance().getCurrentCharacter();
         currentQuestion = ContentService.getInstance().getQuestion(currentCharacter);
+        
+        // Set background based on the last dialogue line (which should be happy/neutral)
+        List<DialogueLine> dialogue = ContentService.getInstance().getDialogue(currentCharacter);
+        if (!dialogue.isEmpty()) {
+            String path = dialogue.get(dialogue.size() - 1).getPortraitPath();
+            backgroundImageView.setImage(new Image(getClass().getResourceAsStream(path)));
+        }
+        
         displayQuestion();
     }
 

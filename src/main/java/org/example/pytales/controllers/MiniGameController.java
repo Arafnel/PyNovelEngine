@@ -2,6 +2,8 @@ package org.example.pytales.controllers;
 
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -9,6 +11,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import org.example.pytales.GameState;
 import org.example.pytales.SceneManager;
+import org.example.pytales.models.DialogueLine;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,9 +21,12 @@ public class MiniGameController {
 
     @FXML
     private AnchorPane gamePane;
+    
+    @FXML
+    private ImageView backgroundImageView;
 
-    private Rectangle player;
-    private List<Circle> projectiles = new ArrayList<>();
+    private ImageView player;
+    private List<ImageView> projectiles = new ArrayList<>();
     private AnimationTimer gameLoop;
     private boolean moveLeft, moveRight, moveUp, moveDown;
     private Random random = new Random();
@@ -29,9 +35,21 @@ public class MiniGameController {
     @FXML
     public void initialize() {
         GameState.getInstance().setCurrentStage(2);
-        player = new Rectangle(50, 20, Color.BLUE);
-        player.setLayoutX(275);
-        player.setLayoutY(350);
+        
+        String currentCharacter = GameState.getInstance().getCurrentCharacter();
+        List<DialogueLine> dialogue = org.example.pytales.services.ContentService.getInstance().getDialogue(currentCharacter);
+        if (!dialogue.isEmpty()) {
+            String path = dialogue.get(dialogue.size() - 1).getPortraitPath();
+            backgroundImageView.setImage(new Image(getClass().getResourceAsStream(path)));
+        }
+
+        Image playerImage = new Image(getClass().getResourceAsStream("/images/minigame/main_character.png"));
+        player = new ImageView(playerImage);
+        player.setFitWidth(50);
+        player.setFitHeight(50);
+        player.setPreserveRatio(true);
+        player.setLayoutX(615);
+        player.setLayoutY(600);
         gamePane.getChildren().add(player);
 
         gamePane.setFocusTraversable(true);
@@ -77,13 +95,13 @@ public class MiniGameController {
         if (moveLeft && player.getLayoutX() > 0) {
             player.setLayoutX(player.getLayoutX() - 5);
         }
-        if (moveRight && player.getLayoutX() < gamePane.getWidth() - player.getWidth()) {
+        if (moveRight && player.getLayoutX() < gamePane.getWidth() - player.getBoundsInLocal().getWidth()) {
             player.setLayoutX(player.getLayoutX() + 5);
         }
         if (moveUp && player.getLayoutY() > 0) {
             player.setLayoutY(player.getLayoutY() - 5);
         }
-        if (moveDown && player.getLayoutY() < gamePane.getHeight() - player.getHeight()) {
+        if (moveDown && player.getLayoutY() < gamePane.getHeight() - player.getBoundsInLocal().getHeight()) {
             player.setLayoutY(player.getLayoutY() + 5);
         }
 
@@ -94,8 +112,8 @@ public class MiniGameController {
         }
 
         // Projectile movement and collision
-        List<Circle> toRemove = new ArrayList<>();
-        for (Circle p : projectiles) {
+        List<ImageView> toRemove = new ArrayList<>();
+        for (ImageView p : projectiles) {
             applyMovementPattern(p, speed);
 
             if (p.getBoundsInParent().intersects(player.getBoundsInParent())) {
@@ -123,7 +141,7 @@ public class MiniGameController {
 
     private int projectilesSpawned = 0;
 
-    private void applyMovementPattern(Circle p, double speed) {
+    private void applyMovementPattern(ImageView p, double speed) {
         String character = GameState.getInstance().getCurrentCharacter();
         switch (character) {
             case "Pandas":
@@ -138,7 +156,7 @@ public class MiniGameController {
             case "Scikit-learn":
                 // Tracking (simplified)
                 p.setLayoutY(p.getLayoutY() + speed);
-                if (p.getLayoutX() < player.getLayoutX() + player.getWidth()/2) {
+                if (p.getLayoutX() < player.getLayoutX() + player.getBoundsInLocal().getWidth()/2) {
                     p.setLayoutX(p.getLayoutX() + 1);
                 } else {
                     p.setLayoutX(p.getLayoutX() - 1);
@@ -151,8 +169,12 @@ public class MiniGameController {
     }
 
     private void spawnProjectile() {
-        Circle p = new Circle(5, Color.RED);
-        p.setLayoutX(random.nextInt((int) Math.max(1, gamePane.getWidth())));
+        Image bulletImage = new Image(getClass().getResourceAsStream("/images/minigame/bullet.png"));
+        ImageView p = new ImageView(bulletImage);
+        p.setFitWidth(20);
+        p.setFitHeight(20);
+        p.setPreserveRatio(true);
+        p.setLayoutX(random.nextInt((int) Math.max(1, 1280 - 20)));
         p.setLayoutY(0);
         projectiles.add(p);
         gamePane.getChildren().add(p);

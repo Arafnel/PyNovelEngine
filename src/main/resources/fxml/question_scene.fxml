@@ -3,23 +3,32 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
 
-<VBox alignment="CENTER" spacing="20.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.QuestionController">
-    <children>
-        <Label fx:id="questionLabel" text="Question Text" textAlignment="CENTER" wrapText="true">
-            <font>
-                <Font size="18.0" />
-            </font>
-        </Label>
-        <VBox fx:id="optionsVBox" alignment="CENTER" spacing="10.0" />
-        <Label fx:id="feedbackLabel" text="" textFill="#006600">
-            <font>
-                <Font name="System Italic" size="14.0" />
-            </font>
-        </Label>
-        <Button text="Continue" onAction="#onContinueClick" prefWidth="100.0"/>
-    </children>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-</VBox>
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.QuestionController">
+   <children>
+      <ImageView fx:id="backgroundImageView" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" />
+      <VBox alignment="CENTER" spacing="20.0" styleClass="dialogue-box" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="100.0">
+          <children>
+              <Label fx:id="questionLabel" text="Question Text" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+                  <font>
+                      <Font name="System Bold" size="24.0" />
+                  </font>
+              </Label>
+              <VBox fx:id="optionsVBox" alignment="CENTER" spacing="15.0" />
+              <Label fx:id="feedbackLabel" text="" textFill="#00ff00">
+                  <font>
+                      <Font name="System Italic" size="18.0" />
+                  </font>
+              </Label>
+              <Button onAction="#onContinueClick" prefWidth="150.0" text="Continue">
+               <font>
+                  <Font size="18.0" />
+               </font></Button>
+          </children>
+          <padding>
+              <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+          </padding>
+      </VBox>
+   </children>
+</AnchorPane>

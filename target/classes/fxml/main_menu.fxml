@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.MainMenuController" prefHeight="400.0" prefWidth="600.0">
-    <children>
-        <Label text="PyTales">
-            <font>
-                <Font size="36.0" />
-            </font>
-        </Label>
-        <Button text="Start" onAction="#onStartClick" prefWidth="100.0"/>
-        <Button text="Exit" onAction="#onExitClick" prefWidth="100.0"/>
-    </children>
-</VBox>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.MainMenuController">
+   <children>
+      <ImageView fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/backgrounds/mainmenu.png" />
+         </image>
+      </ImageView>
+      <Button layoutX="329.0" layoutY="480.0" onAction="#onStartClick" prefHeight="81.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" text="Start" textFill="WHITE">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Button>
+      <Button layoutX="724.0" layoutY="479.0" onAction="#onExitClick" prefHeight="82.0" prefWidth="228.0" style="-fx-background-color: rgba(0,0,0,0.5); -fx-border-color: white;" text="Exit" textFill="WHITE">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

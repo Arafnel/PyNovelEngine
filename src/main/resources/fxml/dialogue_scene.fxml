@@ -8,18 +8,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.DialogueController">
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pytales.controllers.DialogueController">
    <children>
-      <ImageView fx:id="portraitImageView" fitHeight="200.0" fitWidth="150.0" layoutX="40.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
-      <VBox layoutX="220.0" layoutY="40.0" spacing="10.0" AnchorPane.rightAnchor="40.0" AnchorPane.leftAnchor="220.0">
+      <ImageView fx:id="portraitImageView" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" />
+      <VBox layoutX="144.0" layoutY="510.0" prefHeight="196.0" prefWidth="994.0" spacing="10.0" styleClass="dialogue-box" AnchorPane.leftAnchor="144.0" AnchorPane.rightAnchor="143.20000000000005">
          <children>
-            <Label fx:id="nameLabel" text="Character Name">
+            <Label fx:id="nameLabel" text="Character Name" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <TextArea fx:id="dialogueTextArea" editable="false" prefHeight="200.0" wrapText="true" />
-            <Button mnemonicParsing="false" onAction="#onNextClick" text="Next" prefWidth="100.0" alignment="CENTER"/>
+            <TextArea fx:id="dialogueTextArea" editable="false" prefHeight="150.0" style="-fx-text-fill: white;" wrapText="true" />
+            <Button alignment="CENTER" mnemonicParsing="false" onAction="#onNextClick" prefWidth="100.0" text="Next" />
          </children>
       </VBox>
    </children>

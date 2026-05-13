@@ -19,6 +19,7 @@ public class SceneManager {
             FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/fxml/" + fxml));
             Parent root = loader.load();
             Scene scene = new Scene(root);
+            scene.getStylesheets().add(SceneManager.class.getResource("/css/style.css").toExternalForm());
             primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException e) {
